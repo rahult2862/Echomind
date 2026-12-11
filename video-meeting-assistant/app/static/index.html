@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Frame Notes — Video & Meeting Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">f</span> frame notes</a>
+      <span class="top-label"><span class="pulse"></span> Your recordings, made useful</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">VIDEO + MEETING ASSISTANT</p>
+      <h1>Get to the <em>good part.</em></h1>
+      <p class="hero-copy">Turn a recording into clear notes, a searchable transcript, and answers grounded in what was actually said.</p>
+    </section>
+
+    <section class="workspace" aria-label="Recording workspace">
+      <div class="ingest panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Bring in a recording</h2></div><span class="quiet">Audio or video</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="uploadTab" role="tab" aria-selected="true">Upload file</button>
+          <button class="tab" id="pasteTab" role="tab" aria-selected="false">Paste transcript</button>
+        </div>
+        <div id="uploadPane" class="tab-pane">
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mkv,.mpeg">
+            <span class="upload-icon">↑</span>
+            <strong id="fileLabel">Drop a recording here or <span>browse files</span></strong>
+            <small>MP4, WebM, MP3, WAV, M4A · up to 25 MB</small>
+          </label>
+          <button class="primary full" id="uploadButton" disabled>Transcribe & make notes <span>↗</span></button>
+          <div class="divider"><span>or use a transcript</span></div>
+          <p class="youtube-note"><span class="yt-icon">▶</span> For YouTube, upload a file you’re authorized to use or paste its transcript. This demo doesn’t download videos from YouTube.</p>
+        </div>
+        <div id="pastePane" class="tab-pane hidden">
+          <label class="field-label" for="transcriptInput">Transcript text</label>
+          <textarea id="transcriptInput" rows="9" placeholder="Paste the transcript here — Hindi, English, or Hinglish..."></textarea>
+          <button class="primary full" id="analyzeButton">Create notes & enable Q&A <span>↗</span></button>
+        </div>
+        <div class="language-row"><span class="language-icon">文</span><div><strong>Hindi + Hinglish ready</strong><small>Choose how you’d like notes written</small></div></div>
+        <label class="sr-only" for="languageStyle">Notes language style</label>
+        <select id="languageStyle">
+          <option value="Preserve the language mix; write Hindi in Devanagari and keep English terms in English.">Preserve Hindi + English mix</option>
+          <option value="Write the notes in Hindi using Devanagari script.">Hindi (Devanagari)</option>
+          <option value="Write the notes in English.">English</option>
+          <option value="Write Hindi words in Roman script and keep English words in English.">Hinglish (Roman script)</option>
+        </select>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="results">
+        <section class="panel notes-panel" id="notesPanel">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Meeting notes</h2></div><button class="icon-button" id="copyNotes" title="Copy notes" disabled>▢</button></div>
+          <div id="emptyNotes" class="empty-state"><div class="empty-illustration"><span>✳</span><i></i><b></b></div><strong>Your notes will land here</strong><p>Upload a meeting or video to get its title, summary, key points, and action items.</p></div>
+          <div id="notesContent" class="hidden"></div>
+        </section>
+        <section class="panel ask-panel">
+          <div class="panel-heading"><div><span class="step">03</span><h2>Ask the recording</h2></div><span class="source-tag">TRANSCRIPT GROUNDED</span></div>
+          <div id="answerList" class="answer-list"><div class="assistant-message"><span class="ai-mark">✳</span><p>Once your recording is ready, ask about a decision, a detail, or the main takeaway.</p></div></div>
+          <form id="askForm" class="ask-form">
+            <input id="questionInput" type="text" placeholder="Ask anything about this recording…" disabled>
+            <button class="send-button" id="askButton" type="submit" disabled aria-label="Send question">↑</button>
+          </form>
+          <div class="suggestions" id="suggestions"><span>Try asking</span><button>What are the key points?</button><button>List the action items</button></div>
+        </section>
+      </div>
+    </section>
+    <footer><span>FRAME NOTES <i>·</i> SESSION DATA HELD IN MEMORY</span><span>Recordings are sent to your configured AI provider for processing. Check transcripts for important details.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
